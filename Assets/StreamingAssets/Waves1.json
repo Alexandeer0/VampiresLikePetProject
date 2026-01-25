@@ -1,0 +1,46 @@
+{
+    "waves" : [
+        {
+            "enemiesNumber" : 10,
+            "enemiesSpawnTime" : 1,
+            "maxEnemiesAmount" : 10,
+            "enemies" : ["Walker2"]
+        },
+        {
+            "enemiesNumber" : 10,
+            "enemiesSpawnTime" : 1,
+            "maxEnemiesAmount" : 10,
+            "enemies" : ["FroggeForest"]
+        },
+        {
+            "enemiesNumber" : 10,
+            "enemiesSpawnTime" : 1,
+            "maxEnemiesAmount" : 10,
+            "enemies" : ["Walker2", "FroggeForest"]
+        },
+        {
+            "enemiesNumber" : 1,
+            "enemiesSpawnTime" : 1,
+            "maxEnemiesAmount" : 1,
+            "enemies" : ["Boss1"]
+        },
+        {
+            "enemiesNumber" : 30,
+            "enemiesSpawnTime" : 0.5,
+            "maxEnemiesAmount" : 20,
+            "enemies" : ["Walker2", "FroggeForest"]
+        },
+        {
+            "enemiesNumber" : 3,
+            "enemiesSpawnTime" : 1,
+            "maxEnemiesAmount" : 1,
+            "enemies" : ["Boss1", "Boss1", "Boss1"]
+        },
+        {
+            "enemiesNumber" : 1000,
+            "enemiesSpawnTime" : 0.3,
+            "maxEnemiesAmount" : 30,
+            "enemies" : ["Walker2", "FroggeForest"]
+        }
+    ]
+}

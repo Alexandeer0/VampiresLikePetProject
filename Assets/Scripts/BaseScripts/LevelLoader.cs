@@ -12,7 +12,7 @@ public class LevelLoader : MonoBehaviour
     public EnemyData[] GetEnemies(string biomeName)
     {
                 //Loading list of all enemies and all levels
-        allEnemies = Resources.LoadAll<EnemyData>("Enemies"); 
+        allEnemies = Resources.LoadAll<EnemyData>("Enemies");
 
         string path = Path.Combine(Application.streamingAssetsPath, "Biomes.json");
         if (File.Exists(path))

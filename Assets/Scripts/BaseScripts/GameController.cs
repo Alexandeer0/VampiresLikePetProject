@@ -1,19 +1,27 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.U2D;
 
 public class GameController : MonoBehaviour
 {
     public SpawnerController spawner;
     public LevelLoader biomeLoader;
+    public SpriteShapeController floor;
+
     EnemyData[] enemies;
     WavesJsonList waves;
     WavesJson currentWave;
-    int waveNum, countDefeatedEnemies, numberForNextWave;
+
+    int id, waveNum, countDefeatedEnemies, numberForNextWave;
+    string level;
 
     void Start()
     {
+        level = StaticLevelInfo.name;
+        id = StaticLevelInfo.id;
+        
                 //Loading current level's data
-        string path = Path.Combine(Application.streamingAssetsPath, "Waves.json");
+        string path = Path.Combine(Application.streamingAssetsPath, "Waves" + id.ToString() + ".json");
         if (File.Exists(path))
             waves = JsonUtility.FromJson<WavesJsonList>(File.ReadAllText(path));
         else
@@ -22,7 +30,9 @@ public class GameController : MonoBehaviour
         waveNum = -1;
         countDefeatedEnemies = 0;
         
-        enemies = biomeLoader.GetEnemies("Desert");
+        enemies = biomeLoader.GetEnemies(level);
+
+        floor.spriteShape = (SpriteShape)Resources.Load(level + "SpriteShape"); 
 
         StartNextWave();
     }

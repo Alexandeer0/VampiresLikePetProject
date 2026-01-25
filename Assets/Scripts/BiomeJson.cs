@@ -5,7 +5,6 @@ public class BiomeJson
 {
     public string name;
     public float spawnRate;
-    public float lightLevel;
     public string[] enemies;
 }
 
