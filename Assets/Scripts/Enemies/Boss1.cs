@@ -59,9 +59,9 @@ public class Boss1 : EnemyBaseClass
     {
         inMove = true;
         ht.TurnHeadTo(Player.transform.position);
+        direction = (Player.transform.position - transform.position).normalized;
         for (int i = 0; i < 10; i++)
             yield return new WaitForFixedUpdate();
-        direction = (Player.transform.position - transform.position).normalized;
         for (int i = 0; i < jumpLength; i++)
         {
             transform.Translate(direction * speed*3 * Time.fixedDeltaTime);

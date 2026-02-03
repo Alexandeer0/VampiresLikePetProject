@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FroggeForest
   m_EditorClassIdentifier: 
   enemyName: Forest Frogge
-  health: 75
+  health: 100
   speed: 20
   damage: 5
   exp: 20

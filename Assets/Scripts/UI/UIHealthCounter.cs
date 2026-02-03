@@ -3,18 +3,28 @@ using UnityEngine.UI;
 
 public class UIHealthCounter : MonoBehaviour
 {
-
-    PlayerClass pc;
-    Text text;
+    [SerializeField] PlayerClass pc;
+    [SerializeField] Slider bar;
 
     void Start()
     {
-        pc = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
-        text = GetComponent<Text>();
+        PlayerClass player = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
+        UpdateHealth(player.health, player.maxHealth);
     }
 
-    void FixedUpdate()
+    void OnEnable()
     {
-        text.text = pc.health.ToString();
+        pc.OnHealthChanged += UpdateHealth;
+    }
+
+    void OnDisable()
+    {
+        pc.OnHealthChanged -= UpdateHealth;
+    }
+
+    void UpdateHealth(float value, float maxValue)
+    {
+        bar.maxValue = maxValue;
+        bar.value = value;
     }
 }

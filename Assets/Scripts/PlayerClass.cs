@@ -4,26 +4,41 @@ using UnityEngine;
 public class PlayerClass : MonoBehaviour
 {
     public InventoryController inventoryController;
-    Rigidbody2D rb;
-    public float speed, health, resist;
+    public float exp, health, maxHealth, speed, resist, damageMelee, damageRange;
     public bool alive, invincible, isInDash, isDashReady, isAttacking;
-    int exp;
+    public int level;
 
-    void Start()
+    public event System.Action<float, float> OnHealthChanged;
+    public event System.Action<float> OnExpChanged;
+    public event System.Action OnPlayerDead;
+
+    void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
         alive = true;
+
         invincible = false;
         isDashReady = true;
         isAttacking = false;
-        exp = 0;
+
+        PlayerData data = PlayerStatsController.GetPlayerStats();
+
+        health = data.health;
+        maxHealth = data.maxHealth;
+        speed = data.speed;
+        resist = data.resist;
+
+        damageMelee = data.damageMelee;
+        damageRange = data.damageRange;
+
+        level = data.level;
+        exp = data.exp;
     }
 
 
     public void Move()
     {
         if (!isInDash)
-            rb.MovePosition(transform.position + Vector3.ClampMagnitude(new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")), 1f) * speed * Time.fixedDeltaTime);
+            transform.Translate(Vector3.ClampMagnitude(new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")), 1f) * speed * Time.deltaTime);
     }
 
 
@@ -34,7 +49,12 @@ public class PlayerClass : MonoBehaviour
         {
             health -= value * (1f - resist);
             if (health <= 0f)
+            {
                 alive = false;
+                OnPlayerDead?.Invoke();
+            }
+            OnHealthChanged?.Invoke(health, maxHealth);
+
             StartCoroutine(MakePlayerInvincible(20));
             StartCoroutine(GotDamaged(direction));
         }
@@ -54,7 +74,7 @@ public class PlayerClass : MonoBehaviour
     {
         for (int i = 0; i < 5; i++)
         {
-            rb.MovePosition(transform.position + direction * 5 * Time.fixedDeltaTime);
+            transform.Translate(direction * 5 * Time.fixedDeltaTime);
             yield return new WaitForFixedUpdate();
         }
     }
@@ -83,7 +103,7 @@ public class PlayerClass : MonoBehaviour
         Physics2D.IgnoreLayerCollision(6, 7, true);
         for (int i = 0; i < frames; i++)
         {
-            rb.MovePosition(transform.position + direction * speed * 2f * Time.fixedDeltaTime);
+            transform.Translate(direction * speed * 2 * Time.fixedDeltaTime);
             yield return new WaitForFixedUpdate();
         }
         isInDash = false;
@@ -114,13 +134,14 @@ public class PlayerClass : MonoBehaviour
         }
     }
 
-    public void GetExp(int value)
+    public void GetExp(float value)
     {
         exp += value;
+        OnExpChanged?.Invoke(exp);
     }
 
     
-    public int GetPlayerExp()
+    public float GetPlayerExp()
     {
         return exp;
     }

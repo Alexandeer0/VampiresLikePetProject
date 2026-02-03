@@ -38,4 +38,9 @@ public class MainMenu : MonoBehaviour
         }
         return null;
     }
+
+    void Start()
+    {
+        PlayerStatsController.PlayerStatsCheck();
+    }
 }

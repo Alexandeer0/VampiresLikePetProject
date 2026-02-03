@@ -3,19 +3,27 @@ using UnityEngine.UI;
 
 public class UIExpCounter : MonoBehaviour
 {
-
-    private PlayerClass pc;
-    private Text text;
+    [SerializeField] PlayerClass pc;
+    [SerializeField] Slider bar;
 
     void Start()
     {
-        pc = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
-        text = GetComponent<Text>();
+        PlayerClass player = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
+        UpdateExp(player.exp);
     }
 
-
-    void LateUpdate()
+    void OnEnable()
     {
-        text.text = pc.GetPlayerExp().ToString();
+        pc.OnExpChanged += UpdateExp;
+    }
+
+    void OnDisable()
+    {
+        pc.OnExpChanged -= UpdateExp;
+    }
+
+    void UpdateExp(float value)
+    {
+        bar.value = value;
     }
 }

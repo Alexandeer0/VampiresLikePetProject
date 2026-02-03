@@ -1,5 +1,5 @@
 public static class StaticLevelInfo
 {
-    public static string name;
-    public static int id;
+    public static string name = "Desert";
+    public static int id = 0;
 }

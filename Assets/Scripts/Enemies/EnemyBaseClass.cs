@@ -78,7 +78,7 @@ public class EnemyBaseClass : MonoBehaviour
             gameController.EnemyDefeated(gameObject);
             rigidBody.simulated = false;
             SpawnExp(exp);
-            SpawnItem();
+            //SpawnItem();
         }
     }
 
@@ -139,9 +139,13 @@ public class EnemyBaseClass : MonoBehaviour
 
     public void SpawnExp(float value)
     {
+        /*
         Vector2 spawnPos = new Vector2(transform.position.x + UnityEngine.Random.Range(-1f, 1f), transform.position.y + UnityEngine.Random.Range(-1f, 1f));
         GameObject experience = Instantiate(expObj, spawnPos, transform.rotation);
         experience.name = value.ToString();
+        */
+
+        pc.GetExp(value);
     }
 
     public void SpawnItem()
