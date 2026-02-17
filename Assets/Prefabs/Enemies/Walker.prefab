@@ -214,7 +214,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e30ca3a4bc042f48874b0dc1ea44418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyData: {fileID: 11400000, guid: f2a705ab61deac3498cd973e3ed7b7f7, type: 2}
+  enemyData: {fileID: 0}
   Player: {fileID: 0}
   expObj: {fileID: 2614067594136820762, guid: 545bb1e0904fa8f419b6f3436eadfc5a, type: 3}
+  hpObj: {fileID: 2614067594136820762, guid: 559eff5e98cc8174bbf14737d683be35, type: 3}
   head: {fileID: 1681505029095108010}

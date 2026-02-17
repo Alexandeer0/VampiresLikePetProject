@@ -110,9 +110,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ff087230cff5e40a4dd46c7eb5c638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyData: {fileID: 11400000, guid: 5198ec0752e9ac748996780867a7d8f5, type: 2}
+  enemyData: {fileID: 0}
   Player: {fileID: 0}
   expObj: {fileID: 2614067594136820762, guid: 545bb1e0904fa8f419b6f3436eadfc5a, type: 3}
+  hpObj: {fileID: 2614067594136820762, guid: 559eff5e98cc8174bbf14737d683be35, type: 3}
   head: {fileID: 2535115574816619296}
 --- !u!1 &2535115574816619296
 GameObject:

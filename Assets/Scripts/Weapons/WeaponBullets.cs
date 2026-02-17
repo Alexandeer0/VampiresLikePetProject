@@ -2,11 +2,17 @@ using UnityEngine;
 
 public class WeaponBullets : WeaponBaseClass
 {
+    PlayerClass Player;
+
     protected override void Start()
     {
-        weaponSpawn = GameObject.FindWithTag("Player").transform.GetChild(0).GetChild(0);
+        Player = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
+        damage *= Player.damageRange;
+
+        weaponSpawn = Player.transform.GetChild(0).GetChild(0);
         transform.position = weaponSpawn.position;
         transform.rotation = weaponSpawn.rotation;
+
         base.Start();
         Destroy(gameObject, lifeTime);
     }

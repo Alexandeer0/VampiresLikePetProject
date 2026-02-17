@@ -127,10 +127,37 @@ public class PlayerClass : MonoBehaviour
             GetExp(int.Parse(collision.name));
             Destroy(collision.gameObject);
         }
+        else if (collision.tag == "Health")
+        {
+            health += maxHealth * 0.1f;
+            if (health > maxHealth) health = maxHealth;
+            OnHealthChanged?.Invoke(health, maxHealth);
+            Destroy(collision.gameObject);
+        }
         else if (collision.tag == "Item")
         {
              if (inventoryController.InventoryAddItem(collision.GetComponent<ItemDropped>().itemData))
                 Destroy(collision.gameObject);
+        }
+    }
+
+    public void GetUpgrade(string name)
+    {
+        switch (name)
+        {
+            case "speed":
+                speed *= 1.1f;
+                break;
+            case "maxHealth":
+                maxHealth *= 1.1f;
+                OnHealthChanged?.Invoke(health, maxHealth);
+                break;
+            case "damageMelee":
+                damageMelee *= 1.1f;
+                break;
+            case "damageRange":
+                damageRange *= 1.1f;
+                break;
         }
     }
 

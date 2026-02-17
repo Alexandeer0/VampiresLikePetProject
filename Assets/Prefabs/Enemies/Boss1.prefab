@@ -217,4 +217,5 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: fe963da1c5bb39c4bacb39ac212131ad, type: 2}
   Player: {fileID: 0}
   expObj: {fileID: 2614067594136820762, guid: 545bb1e0904fa8f419b6f3436eadfc5a, type: 3}
+  hpObj: {fileID: 2614067594136820762, guid: 559eff5e98cc8174bbf14737d683be35, type: 3}
   head: {fileID: 1681505029095108010}

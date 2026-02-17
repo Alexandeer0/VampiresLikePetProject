@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.U2D;
+using UnityEngine.UI;
+
 
 public class GameController : MonoBehaviour
 {
@@ -14,11 +16,12 @@ public class GameController : MonoBehaviour
     WavesJsonList waves;
     WavesJson currentWave;
 
-    int id, waveNum, countDefeatedEnemies, numberForNextWave;
+    int id, waveNum, countDefeatedEnemies, numberForNextWave, numberUpgrades;
     string level;
+    [SerializeField] Texture2D[] itemSprites;
 
     Vector2Int playerChunck;
-    [SerializeField] GameObject Player, DefeatScreen;
+    [SerializeField] GameObject Player, DefeatScreen, UpgradeScreen, UpgradeButton;
 
     void Start()
     {
@@ -32,8 +35,9 @@ public class GameController : MonoBehaviour
         else
             Debug.Log("Waves.json file doesn't exist");
 
-        waveNum = -1;
+        waveNum = StaticLevelInfo.wave;
         countDefeatedEnemies = 0;
+        numberUpgrades = 3;
         
         enemies = biomeLoader.GetEnemies(level);
 
@@ -45,7 +49,10 @@ public class GameController : MonoBehaviour
         Player.GetComponent<PlayerClass>().OnPlayerDead += PlayerDefeated;
 
         UpdateFloor(playerChunck);
+        
+        itemSprites = Resources.LoadAll<Texture2D>("Textures/Upgrades");
 
+        Physics2D.IgnoreLayerCollision(6, 7, false);
         StartNextWave();
     }
 
@@ -55,7 +62,7 @@ public class GameController : MonoBehaviour
         {
             spawner.DeleteEnemy(enemy);
             if (destroyedByPlayer && ++countDefeatedEnemies == numberForNextWave)
-                StartNextWave();
+                StartUpgradeScreen();
         }
     }
 
@@ -85,7 +92,33 @@ public class GameController : MonoBehaviour
         
         spawner.ChangeEnemyList(newEnemyList, currentWave.enemiesSpawnTime, currentWave.maxEnemiesAmount);
 
+        StaticLevelInfo.wave = waveNum;
         PlayerStatsController.SavePlayerStats(Player.GetComponent<PlayerClass>());
+    }
+
+    public void StartUpgradeScreen()
+    {
+        Time.timeScale = 0f;
+        for (int i = 0; i < numberUpgrades; i++)
+            {
+                GameObject tempButton = Instantiate(UpgradeButton, UpgradeScreen.transform);
+                Texture2D tempSprite = itemSprites[Random.Range(0, itemSprites.Length)];
+                tempButton.transform.GetChild(0).GetComponent<Image>().sprite = Sprite.Create(tempSprite, new Rect(0, 0, tempSprite.width, tempSprite.height), Vector2.zero);
+                tempButton.name = tempSprite.name;
+            }
+        UpgradeScreen.SetActive(true);
+    }
+
+    public void UpgradeChoosen(string name)
+    {
+        Player.GetComponent<PlayerClass>().GetUpgrade(name);
+
+        UpgradeScreen.SetActive(false);
+        for (int i = 0; i < numberUpgrades; i++)
+            Destroy(UpgradeScreen.transform.GetChild(i).gameObject);
+        
+        Time.timeScale = 1f;
+        StartNextWave();
     }
 
     void FixedUpdate()

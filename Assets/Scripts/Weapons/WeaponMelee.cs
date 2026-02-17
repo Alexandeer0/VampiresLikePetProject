@@ -3,14 +3,16 @@ using UnityEngine;
 
 public class WeaponMelee : WeaponBaseClass
 {
-
     private IEnumerator attackCoroutine;
+    PlayerClass Player;
 
     protected override void Start()
     {
         base.Start();
+        Player = GameObject.FindWithTag("Player").GetComponent<PlayerClass>();
+        damage *= Player.damageMelee;
 
-        weaponSpawn = GameObject.FindWithTag("Player").transform;
+        weaponSpawn = Player.transform;
         transform.parent = weaponSpawn;
         transform.localPosition = Vector3.zero;
 

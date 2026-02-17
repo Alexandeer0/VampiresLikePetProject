@@ -7,7 +7,7 @@ public class EnemyBaseClass : MonoBehaviour
     
     [SerializeField] protected EnemyData enemyData;
 
-    public GameObject Player, expObj;
+    public GameObject Player, expObj, hpObj;
     protected GameController gameController;
     
     protected float health, speed, damage, exp;
@@ -78,6 +78,8 @@ public class EnemyBaseClass : MonoBehaviour
             gameController.EnemyDefeated(gameObject);
             rigidBody.simulated = false;
             SpawnExp(exp);
+            if (UnityEngine.Random.value > 0.8)
+                SpawnHP();
             //SpawnItem();
         }
     }
@@ -146,6 +148,11 @@ public class EnemyBaseClass : MonoBehaviour
         */
 
         pc.GetExp(value);
+    }
+
+    public void SpawnHP()
+    {
+        Instantiate(hpObj, transform.position, transform.rotation);
     }
 
     public void SpawnItem()
